@@ -1,0 +1,102 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #f7f8f5;
+}
+
+:root.dark {
+  color: #eee;
+  background: #161816;
+}
+
+main {
+  max-width: 45rem;
+  margin: 12vh auto;
+  padding: 0 1.25rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+#postChatMagic {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+}
+
+#postChatMagic.active {
+  display: block;
+}
+
+#postChatMagic .postChatMagic-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+#postChatMagic
+  > :is(
+    .postChatMagic-Info,
+    .postChatMagic-container,
+    .postChatMagic-messages,
+    .postChatMagic-Tools
+  ) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(600px, calc(100% - 24px));
+}
+
+#postChatMagic .postChatMagic-Info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+}
+
+#postChatMagic .postChatMagic-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+}
+
+#postChatMagic .postChatMagic-input {
+  flex: 1;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+}
+
+#postChatMagic :is(.postChatMagic-submit, .close-btn) {
+  border-radius: 50%;
+  border: 0;
+}
+
+#postChatMagic .postChatMagic-Tools {
+  bottom: 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#postChatMagic .postChatMagic-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  align-self: flex-start;
+  border-radius: 14px;
+  padding: 0 12px;
+  background: var(--ai-chip);
+}
+
+.user-message {
+  align-self: flex-end;
+}

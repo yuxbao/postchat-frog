@@ -1,0 +1,575 @@
+:root {
+  --heo-frog-page: #fff;
+  --ai-surface: rgb(248 248 248 / 82%);
+  --ai-elevated: rgb(255 255 255 / 92%);
+  --ai-ink: #303030;
+  --ai-muted: #777;
+  --ai-line: rgb(0 0 0 / 7%);
+  --ai-chip: rgb(0 0 0 / 4%);
+}
+
+html.dark {
+  --heo-frog-page: #050505;
+  --ai-surface: rgb(29 29 29 / 80%);
+  --ai-elevated: rgb(33 33 33 / 94%);
+  --ai-ink: #e6e6e6;
+  --ai-muted: #999;
+  --ai-line: rgb(255 255 255 / 9%);
+  --ai-chip: rgb(255 255 255 / 6%);
+}
+
+#heo-ai-launcher {
+  position: fixed;
+  z-index: 60;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ai-elevated) 56%, transparent);
+  color: var(--ai-ink);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 6%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+#heo-ai-launcher[aria-expanded="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.heo-ai-launcher-mascot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+#heo-ai-launcher:has(.heo-ai-launcher-mascot :is(canvas, svg)) > img {
+  visibility: hidden;
+}
+
+#heo-ai-launcher:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 10%);
+}
+
+#heo-ai-launcher:focus-visible {
+  outline: 2px solid var(--ai-muted);
+  outline-offset: 4px;
+}
+
+#heo-ai-launcher:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.heo-ai-status:empty {
+  display: none;
+}
+.heo-ai-status:not(:empty) {
+  position: fixed;
+  z-index: 61;
+  right: 20px;
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 56px);
+  max-width: min(280px, calc(100vw - 40px));
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--ai-elevated);
+  color: var(--ai-ink);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 8%);
+  font-size: 0.78rem;
+}
+
+/* These rules also override the lazily loaded upstream chat stylesheet. */
+html #postChatMagic {
+  --ai-link: #456716;
+  --ai-composer-bottom: calc(100px + env(safe-area-inset-bottom));
+  --ai-transcript-bottom: calc(
+    var(--ai-composer-bottom) + var(--ai-composer-height, 58px) + 16px
+  );
+  --ai-welcome-top: max(64px, env(safe-area-inset-top));
+  --postchat-main: var(--ai-ink);
+  --postchat-main-op: var(--ai-chip);
+  --postchat-fill: var(--heo-frog-page);
+  --postchat-theme: var(--ai-ink);
+  --postchat-theme-op: var(--ai-chip);
+  --postchat-fontcolor: var(--ai-ink);
+  --postchat-lighttext: var(--ai-ink);
+  --postchat-secondtext: var(--ai-muted);
+  --postchat-card-bg: var(--ai-elevated);
+  --postchat-background: var(--ai-surface);
+  --postchat-secondbg: var(--ai-chip);
+  --postchat-maskbgdeep: var(--ai-elevated);
+  --postchat-card-border: var(--ai-line);
+  --magic-bg: var(--ai-surface);
+  font-family: inherit;
+  color: var(--ai-ink);
+}
+
+html.dark #postChatMagic {
+  --ai-link: #b8db6b;
+}
+
+html #postChatMagic .postChatMagic-overlay {
+  background: var(--ai-surface);
+  transform: none;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+html #postChatMagic .postChatMagic-container {
+  bottom: var(--ai-composer-bottom);
+  border: 1px solid var(--ai-line);
+  border-radius: 26px;
+  background: var(--ai-elevated);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 6%);
+}
+
+html #postChatMagic .postChatMagic-Info img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: none;
+}
+
+html #postChatMagic .postChatMagic-Info {
+  top: var(--ai-welcome-top);
+  border: 1px solid var(--ai-line);
+  border-radius: 24px;
+  background: var(--ai-elevated);
+}
+
+#postChatMagic:has(.postChatMagic-Info .heo-ai-mascot) {
+  --ai-welcome-top: max(env(safe-area-inset-top), clamp(8px, 5dvh, 48px));
+}
+
+html #postChatMagic .postChatMagic-Info:has(.heo-ai-mascot) {
+  gap: 12px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#postChatMagic
+  .postChatMagic-Info:has(.heo-ai-mascot)
+  > :is(.info-icon, .info-title) {
+  display: none;
+}
+
+#postChatMagic .postChatMagic-Info .heo-ai-mascot {
+  width: clamp(106px, 24dvh, 184px);
+}
+
+#postChatMagic .postChatMagic-Info:has(.heo-ai-mascot) > .info-desc {
+  color: var(--ai-muted);
+}
+
+html #postChatMagic .postChatMagic-submit {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+html #postChatMagic .close-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+html #postChatMagic .postChatMagic-input {
+  min-width: 0;
+}
+
+html
+  #postChatMagic
+  :is(.postChatMagic-default-questions, .postChatMagic-messages) {
+  bottom: var(--ai-transcript-bottom);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+html #postChatMagic .postChatMagic-default-questions {
+  box-sizing: border-box;
+  padding-block: 0;
+  max-height: max(
+    0px,
+    calc(
+      100dvh - var(--ai-transcript-bottom) - var(--ai-welcome-top) -
+        var(--ai-welcome-height, 180px) - 12px
+    )
+  );
+}
+
+html #postChatMagic .postChatMagic-messages {
+  max-height: calc(
+    100dvh - var(--ai-transcript-bottom) - max(16px, env(safe-area-inset-top))
+  );
+}
+
+#postChatMagic:has(.postChatMagic-messages > .message)
+  > :is(
+    .postChatMagic-Info:not(:has(.heo-ai-mascot)),
+    .postChatMagic-default-questions
+  ) {
+  display: none;
+}
+
+/* PostChat hides its welcome panel with inline display:none when a message arrives. */
+html
+  #postChatMagic.active:has(.postChatMagic-messages > .message)
+  > .postChatMagic-Info:has(.heo-ai-mascot) {
+  display: flex !important;
+}
+
+#postChatMagic:has(.postChatMagic-messages > .message)
+  .postChatMagic-Info:has(.heo-ai-mascot)
+  > .info-desc {
+  display: none;
+}
+
+#postChatMagic:has(.postChatMagic-messages > .message)
+  .postChatMagic-Info
+  .heo-ai-mascot {
+  width: clamp(64px, 18dvh, 164px);
+}
+
+html
+  #postChatMagic:has(.postChatMagic-Info .heo-ai-mascot)
+  .postChatMagic-messages {
+  max-height: max(
+    0px,
+    calc(
+      100dvh - var(--ai-transcript-bottom) - var(--ai-welcome-top) -
+        var(--ai-welcome-height, 220px) - 12px
+    )
+  );
+}
+
+#postChatMagic .postChatMagic-messages > .message {
+  flex: none;
+}
+
+#postChatMagic .postChatMagic-messages > .search-results {
+  align-items: stretch;
+  overflow: visible;
+}
+
+html #postChatMagic .search-result {
+  position: relative;
+  border: 1px solid var(--ai-line);
+  background: var(--ai-elevated);
+  box-shadow: none;
+}
+
+#postChatMagic .search-result:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--ai-ink) 24%, transparent);
+}
+
+html
+  #postChatMagic
+  :is(
+    .ai-message .message-content a,
+    .reference-list a.reference-link,
+    .search-result-title a
+  ) {
+  color: var(--ai-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 33%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+html
+  #postChatMagic
+  :is(
+    .ai-message .message-content a,
+    .reference-list a.reference-link,
+    .search-result-title a
+  ):is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+#postChatMagic .search-result-title a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+@media (max-width: 1024px) {
+  html #postChatMagic {
+    --ai-composer-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+html #postChatMagic .default-question,
+html #postChatMagic .mode-switch-btn,
+html #postChatMagic .clear-btn,
+html #postChatMagic .close-btn {
+  border-radius: 999px;
+  color: var(--ai-muted);
+}
+
+html #postChatMagic .postChatMagic-submit,
+html #postChatMagic .postChatMagic-submit:hover {
+  background: var(--ai-ink);
+  color: var(--heo-frog-page);
+}
+
+html #postChatMagic .postChatMagic-submit.stopping {
+  background-color: var(--ai-link);
+}
+
+html #postChatMagic .postChatMagic-submit.stopping:hover {
+  background-color: color-mix(in srgb, var(--ai-link) 90%, var(--ai-ink));
+}
+
+html.dark #postChatMagic .postChatMagic-submit img {
+  filter: brightness(0);
+}
+
+@media (max-width: 640px) {
+  html #postChatMagic {
+    --ai-composer-bottom: calc(76px + env(safe-area-inset-bottom));
+    --ai-welcome-top: max(16px, env(safe-area-inset-top));
+  }
+  html #postChatMagic .postChatMagic-Info {
+    width: calc(100% - 24px);
+    max-width: 420px;
+    padding: 20px;
+    gap: 10px;
+  }
+  html #postChatMagic .postChatMagic-Info img {
+    width: 56px;
+    height: 56px;
+  }
+  html #postChatMagic .info-title {
+    font-size: 20px;
+  }
+  html #postChatMagic .info-desc {
+    font-size: 13px;
+  }
+  html #postChatMagic .postChatMagic-container {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
+  html #postChatMagic .postChatMagic-Tools {
+    bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  html #postChatMagic .postChatMagic-default-questions,
+  html #postChatMagic .postChatMagic-messages {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
+  html #postChatMagic .postChatMagic-Tips {
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    font-size: 10px;
+  }
+}
+
+@media (max-height: 580px) and (max-width: 640px) {
+  html #postChatMagic .postChatMagic-Info:not(:has(.heo-ai-mascot)),
+  html #postChatMagic .postChatMagic-Info:has(.heo-ai-mascot) > .info-desc {
+    display: none;
+  }
+}
+
+@media (max-height: 400px) {
+  html #postChatMagic .postChatMagic-Info:has(.heo-ai-mascot) {
+    gap: 0;
+  }
+  #postChatMagic .postChatMagic-Info:has(.heo-ai-mascot) > .info-desc {
+    display: none;
+  }
+  html #postChatMagic .postChatMagic-Info .heo-ai-mascot {
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #heo-ai-launcher,
+  #postChatMagic * {
+    animation: none !important;
+    transition: none !important;
+  }
+  #postChatMagic .postChatMagic-messages > .message {
+    opacity: 1;
+  }
+}
+
+@media print {
+  #heo-ai-launcher,
+  .heo-ai-status,
+  #postChatMagic {
+    display: none !important;
+  }
+}
+
+.frog-mascot-model,
+.frog-mascot-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.frog-mascot-name {
+  font-weight: 500;
+}
+
+.frog-mascot-status-row {
+  display: grid;
+  transition:
+    grid-template-rows 300ms ease-out,
+    opacity 300ms ease-out;
+}
+
+.frog-mascot-status-clip {
+  overflow: hidden;
+}
+
+.frog-mascot-status {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+}
+@keyframes frog-mascot-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+.frog-mascot-shimmer {
+  background-image: linear-gradient(
+    to right,
+    #8a8a93 20%,
+    #d4d4d8 50%,
+    #8a8a93 80%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: frog-mascot-shimmer 2.4s ease-in-out infinite;
+}
+.dark .frog-mascot-shimmer {
+  background-image: linear-gradient(
+    to right,
+    #8e8e98 20%,
+    #f4f4f5 50%,
+    #8e8e98 80%
+  );
+}
+/* Liquid glass in Lumi's card shape: clear, not frosted, so what is behind
+   shows through brighter and richer; a bright rim that catches light at the
+   top left and bottom right, a sheen across the top and a glow along the
+   bottom edge, as light bends through thick glass. */
+.frog-mascot-pill {
+  position: relative;
+  isolation: isolate;
+  color: #18181b;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.22)
+  );
+  -webkit-backdrop-filter: blur(6px) saturate(210%) brightness(1.08);
+  backdrop-filter: blur(6px) saturate(210%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -12px 18px -12px rgba(255, 255, 255, 0.75),
+    inset 0 8px 14px -10px rgba(0, 0, 0, 0.1),
+    0 0 0 0.5px rgba(0, 0, 0, 0.05),
+    0 10px 28px rgba(0, 0, 0, 0.12),
+    0 2px 5px rgba(0, 0, 0, 0.07);
+}
+.frog-mascot-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.25) 30%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.frog-mascot-pill::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px 5% 50% 5%;
+  border-radius: inherit;
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: -1;
+}
+.frog-mascot-status {
+  color: #6b6b74;
+}
+.dark .frog-mascot-pill {
+  color: #fafafa;
+  background: linear-gradient(
+    180deg,
+    rgba(48, 48, 54, 0.78),
+    rgba(28, 28, 32, 0.7)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.dark .frog-mascot-pill::before {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.04) 45%,
+    rgba(255, 255, 255, 0.14)
+  );
+}
+.dark .frog-mascot-pill::after {
+  opacity: 0.2;
+}
+.dark .frog-mascot-status {
+  color: #a1a1aa;
+}
+.frog-mascot-status.frog-mascot-shimmer {
+  color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .frog-mascot-shimmer {
+    animation: none;
+    background: none;
+    color: #71717a;
+  }
+}
