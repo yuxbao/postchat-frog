@@ -3,15 +3,50 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PostChat Frog</title>
-    <link rel="icon" type="image/svg+xml" href="/src/frog.svg" />
+    <meta name="description" content="体验 PostChat Frogurt 的 3D 青蛙和流式对话。支持 PostChat Magic 和自定义模型接口。" />
+    <title>PostChat Frogurt ｜ 互动演示</title>
+    <link rel="icon" type="image/svg+xml" href="./src/frog.svg" />
+    <script>
+      if (new URLSearchParams(location.search).get("lang") === "en") {
+        document.documentElement.lang = "en";
+      }
+      const theme = localStorage.getItem("postchat-frogurt-demo-theme");
+      document.documentElement.classList.toggle(
+        "dark",
+        theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
+      );
+    </script>
   </head>
   <body>
-    <main>
-      <h1>PostChat Frog</h1>
-      <p>打开右下角的青蛙，发送一条消息来预览动画。</p>
-      <button type="button" data-toggle-theme>切换浅色 / 深色</button>
-    </main>
-    <script type="module" src="/demo/main.ts"></script>
+    <div class="site">
+      <header class="topbar">
+        <a class="wordmark" href="./"><img src="./src/frog.svg" alt="" width="25" height="25" /> PostChat Frogurt</a>
+        <div class="preferences">
+          <a class="language-toggle" href="?lang=en" hreflang="en" lang="en" data-language>English</a>
+          <button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false">深色模式</button>
+        </div>
+      </header>
+      <main class="hero">
+        <div class="intro">
+          <p class="demo-label"><span aria-hidden="true"></span> <span class="demo-label-text" data-copy="label">本地模拟对话</span></p>
+          <h1>PostChat Frogurt</h1>
+          <p class="lead" data-copy="lead">和一只会眨眼的青蛙聊聊天。它会随着思考、逐字回复和回答完成切换表情。</p>
+          <div class="actions">
+            <button type="button" class="primary" data-open><span data-copy="open">开始聊天</span> <span aria-hidden="true">↗</span></button>
+            <a href="https://github.com/yuxbao/postchat-frogurt"><span data-copy="source">查看源码</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="compatibility" data-copy="compatibility">支持 PostChat Magic 与自定义模型接口</p>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="ripples"></div>
+          <div class="stage-mascot" data-preview></div>
+        </div>
+      </main>
+      <footer class="footer">
+        <a href="https://21st.dev/@carolinaraulino/components/ai-agent-mascot" data-copy="credit">原作 @carolinaraulino</a>
+        <a href="https://github.com/yuxbao/postchat-frogurt/blob/main/LICENSE">MIT License</a>
+      </footer>
+    </div>
+    <script type="module" src="./demo/main.tsx"></script>
   </body>
 </html>

@@ -231,11 +231,14 @@ html #postChatMagic .postChatMagic-messages {
   display: none;
 }
 
-/* PostChat hides its welcome panel with inline display:none when a message arrives. */
+/* PostChat omits the welcome animation class when reopening a conversation. */
 html
   #postChatMagic.active:has(.postChatMagic-messages > .message)
   > .postChatMagic-Info:has(.heo-ai-mascot) {
   display: flex !important;
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%);
 }
 
 #postChatMagic:has(.postChatMagic-messages > .message)
@@ -571,5 +574,139 @@ html.dark #postChatMagic .postChatMagic-submit img {
     animation: none;
     background: none;
     color: #71717a;
+  }
+}
+
+html:has(.frog-chat-standalone.active) {
+  overflow: hidden;
+}
+
+/* Standalone chat supplies the layout normally provided by PostChat Magic. */
+#postChatMagic.frog-chat-standalone {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  --ai-composer-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+
+#postChatMagic.frog-chat-standalone.active {
+  display: block;
+}
+
+.frog-chat-standalone .postChatMagic-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+#postChatMagic.frog-chat-standalone > :is(
+  .postChatMagic-Info,
+  .postChatMagic-container,
+  .postChatMagic-messages
+) {
+  position: absolute;
+  left: 50%;
+  width: min(36rem, calc(100% - 32px));
+  box-sizing: border-box;
+  transform: translateX(-50%);
+}
+
+.frog-chat-standalone .postChatMagic-Info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.frog-chat-standalone .info-desc {
+  margin: 0;
+  padding: 4px 0;
+}
+
+.frog-chat-standalone .postChatMagic-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+}
+
+.frog-chat-standalone .postChatMagic-input {
+  flex: 1;
+  max-height: 28dvh;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+
+.frog-chat-standalone :is(.postChatMagic-submit, .close-btn) {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.frog-chat-standalone button:focus-visible {
+  outline: 2px solid var(--ai-link);
+  outline-offset: 2px;
+}
+
+.frog-chat-standalone .postChatMagic-input:focus {
+  outline: none;
+}
+
+#postChatMagic.frog-chat-standalone .postChatMagic-container:focus-within {
+  border-color: color-mix(in srgb, var(--ai-link) 68%, var(--ai-line));
+}
+
+#postChatMagic.frog-chat-standalone .postChatMagic-Tools {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: auto;
+}
+
+.frog-chat-standalone .close-btn {
+  background: var(--ai-elevated);
+}
+
+.frog-chat-standalone .postChatMagic-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-inline: 2px;
+  line-height: 1.55;
+}
+
+.frog-chat-standalone .message {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 9px 14px;
+  border-radius: 15px;
+  background: var(--ai-elevated);
+}
+
+.frog-chat-standalone .user-message {
+  align-self: flex-end;
+  background: var(--ai-chip);
+}
+
+.frog-chat-standalone .message-content {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .frog-chat-standalone .postChatMagic-input {
+    font-size: max(16px, 1em);
   }
 }

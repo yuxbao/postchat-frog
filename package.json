@@ -1,8 +1,8 @@
 {
-  "name": "postchat-frog",
+  "name": "postchat-frogurt",
   "version": "0.1.0",
   "private": true,
-  "description": "A green 3D frog theme for HeoAI PostChat Magic.",
+  "description": "An animated 3D frog for PostChat Magic and custom chat endpoints.",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.12.1",

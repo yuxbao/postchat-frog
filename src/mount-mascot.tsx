@@ -5,11 +5,11 @@ export function mountHeoAIMascot(
   launcher: HTMLElement,
   name: string,
   isStreaming: () => boolean,
+  chinese: boolean,
 ) {
   const host = document.createElement("div");
   host.className = "heo-ai-mascot";
   const root = createRoot(host);
-  const chinese = document.documentElement.lang.toLowerCase().startsWith("zh");
   const statusLabels = !chinese
     ? {
         thinking: "Thinking…",
@@ -52,6 +52,7 @@ export function mountHeoAIMascot(
       return;
     }
 
+    // PostChat exposes reply states through the send button and message classes.
     const inConversation = Boolean(messages.querySelector(".message"));
     if (!inConversation) {
       window.clearTimeout(reset);

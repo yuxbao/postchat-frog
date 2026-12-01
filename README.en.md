@@ -1,35 +1,37 @@
-# PostChat Frog
+# PostChat Frogurt
 
 [简体中文](README.md) · [English](README.en.md)
 
 [![PostChat Magic](https://img.shields.io/badge/PostChat-Magic-456716?style=flat-square)](https://ai.zhheo.com/)
-[![React](https://img.shields.io/badge/React-19-527a2a?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![OpenAI compatible](https://img.shields.io/badge/Chat_Completions-Compatible-537531?style=flat-square)](#standalone-chat-with-an-openai-compatible-endpoint)
 [![Three.js](https://img.shields.io/badge/Three.js-r187-619139?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![MIT](https://img.shields.io/badge/License-MIT-456716?style=flat-square)](LICENSE)
 
-**A blinking 3D frog for HeoAI’s PostChat Magic.** The frog lives in a translucent launcher and moves to the top of the chat when opened. Its expressions follow thinking, streaming, completion, and rate limits. Messages scroll below the mascot, and both light and dark modes use a green palette.
+PostChat Frogurt gives your web chat a blinking 3D frog. It moves from a floating launcher to the top of the chat and changes expressions as it thinks, streams, finishes, or hits a rate limit. Use it as a theme for HeoAI PostChat Magic or as a standalone chat connected to your own model endpoint.
 
-## Demo
+## Interactive demo
 
-[![The 3D frog follows the pointer](docs/demo.gif)](docs/demo.mp4)
+[![A 3D frog animated above a chat window](docs/demo.gif)](docs/demo.mp4)
 
-[Watch the MP4](docs/demo.mp4)
+[Watch the MP4 demo](docs/demo.mp4)
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The local demo simulates message states so you can try the animations immediately. Run `pnpm check` for type checking and `pnpm build` to build the demo.
+Open the local URL printed by Vite and send a message to try the simulated stream. Use the header controls to switch languages or themes. Send `429` to preview the rate-limit state. Run `pnpm check` to check types and `pnpm build` to build the demo.
 
-## Integrate with PostChat Magic
+## Use it in a project
 
-1. Copy `src/` into a project that supports TypeScript and JSX. Install `react`, `react-dom`, and `three`.
-2. Initialize your own PostChat Magic instance and disable its default launcher.
-3. Call `installFrogTheme` once `document.body` is available on the client.
+Copy `src/` into your project as `postchat-frogurt/` and install `react`, `react-dom`, and `three`. Your bundler needs TypeScript, JSX, CSS, and SVG support. Once `document.body` is available in the browser, choose an integration.
+
+### HeoAI PostChat Magic
+
+Disable the default launcher in your PostChat Magic configuration and install the frog theme.
 
 ```ts
-import { installFrogTheme } from "./postchat-frog";
+import { installFrogTheme } from "./postchat-frogurt";
 
 const uninstall = installFrogTheme({
   name: "HeoAI",
@@ -37,12 +39,56 @@ const uninstall = installFrogTheme({
 });
 ```
 
-The `openChat` callback opens your existing PostChat instance. Streaming is detected from the send button’s `.stopping` class by default. Pass an `isStreaming` callback to use your own signal. Call `uninstall()` when unmounting a layout to release the launcher, observers, and 3D resources.
+`openChat` opens your existing PostChat Magic instance. Streaming is detected through the send button’s `.stopping` class by default. Pass `isStreaming` to supply your own callback. Call `uninstall()` when the layout unmounts.
 
-Edit `src/theme.css` to customize the greens, surfaces, and launcher translucency. Add `dark` to `html` for dark mode. The mascot stays still with reduced motion and falls back to a static icon when WebGL is unavailable.
+### Standalone chat with an OpenAI-compatible endpoint
 
-## Credits
+```ts
+import { createOpenAITransport, mountFrogChat } from "./postchat-frogurt";
 
-Thanks to **@carolinaraulino** for sharing the original frog model, animated expressions, and glass nameplate on 21st.dev. PostChat Frog connects that component to PostChat Magic’s conversation states and layout. If you enjoy the mascot, you can support the creator on the original component page. [AI Agent Mascot States](https://21st.dev/@carolinaraulino/components/ai-agent-mascot)
+const chat = mountFrogChat({
+  name: "PostChat Frogurt",
+  welcome: "What would you like to talk about?",
+  transport: createOpenAITransport({
+    endpoint: "/api/chat",
+    model: "your-model-id",
+  }),
+});
+```
+
+`endpoint` is the full request URL or a same-origin path. The adapter sends a `POST` with `model`, `messages`, and `stream` in the JSON body. Responses can be `text/event-stream` with `choices[0].delta.content`, or JSON with `choices[0].message.content`. Set `stream: false` for endpoints that require a non-streaming request.
+
+Supply your own `/api/chat` route. It can read provider credentials on the server, forward the request to your configured model endpoint, and pass the response body, status, and `Content-Type` back to the browser. Cross-origin endpoints need CORS configured. The adapter accepts an optional custom `fetch` implementation.
+
+### Other APIs
+
+Pass a `ChatTransport` to `mountFrogChat` to use a different request or response format. It receives the conversation `messages` and an `AbortSignal`. Return a text reply or an `AsyncIterable<string>` that yields chunks.
+
+```ts
+import { ChatResponseError, mountFrogChat, type ChatTransport } from "./postchat-frogurt";
+
+const transport: ChatTransport = async ({ messages, signal }) => {
+  const response = await fetch("/api/assistant", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversation: messages }),
+    signal,
+  });
+
+  if (!response.ok) throw new ChatResponseError(response.status);
+  const { reply } = await response.json();
+  return reply;
+};
+
+const chat = mountFrogChat({ transport });
+```
+
+Use `chat.open()` and `chat.close()` to control visibility. Call `chat.dispose()` when unmounting. Pass `systemPrompt` to add a system message. Both integration modes read the document language by default and accept `locale: "en"` or `locale: "zh"` as an override.
+
+## Styling and credits
+
+Edit `src/theme.css` to customize the green palette and surface transparency. Add the `dark` class to `html` for dark mode. The frog respects reduced-motion preferences and uses a static icon when WebGL is unavailable.
+
+Thanks to **@carolinaraulino** for the original frog, its animated expressions, and the glass nameplate. You can support the author on the original component page. [AI Agent Mascot States](https://21st.dev/@carolinaraulino/components/ai-agent-mascot)
 
 Thanks to HeoAI for PostChat Magic. [PostChat website](https://ai.zhheo.com/)
