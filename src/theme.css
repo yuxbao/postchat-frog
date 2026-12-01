@@ -1,21 +1,21 @@
 :root {
-  --heo-frog-page: #fff;
-  --ai-surface: rgb(248 248 248 / 82%);
-  --ai-elevated: rgb(255 255 255 / 92%);
-  --ai-ink: #303030;
-  --ai-muted: #777;
-  --ai-line: rgb(0 0 0 / 7%);
-  --ai-chip: rgb(0 0 0 / 4%);
+  --heo-frog-page: #f9fbf5;
+  --ai-surface: rgb(242 248 232 / 88%);
+  --ai-elevated: rgb(250 253 244 / 94%);
+  --ai-ink: #25321b;
+  --ai-muted: #526044;
+  --ai-line: rgb(69 103 22 / 15%);
+  --ai-chip: rgb(93 138 40 / 10%);
 }
 
 html.dark {
-  --heo-frog-page: #050505;
-  --ai-surface: rgb(29 29 29 / 80%);
-  --ai-elevated: rgb(33 33 33 / 94%);
-  --ai-ink: #e6e6e6;
-  --ai-muted: #999;
-  --ai-line: rgb(255 255 255 / 9%);
-  --ai-chip: rgb(255 255 255 / 6%);
+  --heo-frog-page: #12190e;
+  --ai-surface: rgb(18 26 15 / 88%);
+  --ai-elevated: rgb(28 39 23 / 94%);
+  --ai-ink: #e6efda;
+  --ai-muted: #afbea2;
+  --ai-line: rgb(184 219 107 / 19%);
+  --ai-chip: rgb(184 219 107 / 10%);
 }
 
 #heo-ai-launcher {
